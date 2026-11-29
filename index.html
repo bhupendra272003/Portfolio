@@ -41,7 +41,14 @@ const art=[
 ['images/excel-1.jpg',-6,3,-100],
 ['images/excel-2.jpg',6,3,-120]
 ];
-const loader=new THREE.TextureLoader();art.forEach(([url,x,y,z])=>loader.load(url,tex=>{tex.colorSpace=THREE.SRGBColorSpace;const p=new THREE.Mesh(new THREE.PlaneGeometry(4.4,2.7),new THREE.MeshBasicMaterial({map:tex}));p.position.set(x,y,z);p.rotation.y=x<0?.12:-.12;scene.add(p);const frame=new THREE.Mesh(new THREE.BoxGeometry(4.65,2.95,.16),trim);frame.position.set(x,y,z-.09);frame.rotation.y=p.rotation.y;scene.add(frame);}));p.position.set(x,y,z);p.rotation.y=x<0?.12:-.12;scene.add(p);const frame=new THREE.Mesh(new THREE.BoxGeometry(4.65,2.95,.16),trim);frame.position.set(x,y,z-.09);frame.rotation.y=p.rotation.y;scene.add(frame);scene.remove(frame);scene.add(p);}));
+const loader=new THREE.TextureLoader();
+art.forEach(([url,x,y,z])=>loader.load(url,tex=>{
+ tex.encoding=THREE.sRGBEncoding;
+ const p=new THREE.Mesh(new THREE.PlaneGeometry(4.4,2.7),new THREE.MeshBasicMaterial({map:tex}));
+ p.position.set(x,y,z);p.rotation.y=x<0?.12:-.12;scene.add(p);
+ const frame=new THREE.Mesh(new THREE.BoxGeometry(4.65,2.95,.16),trim);
+ frame.position.set(x,y,z-.09);frame.rotation.y=p.rotation.y;scene.add(frame);
+},undefined,()=>console.warn('Portfolio artwork failed to load:',url)));
 const scrolls=[...document.querySelectorAll('.chapter')],nav=document.querySelector('#nav');scrolls.forEach((s,i)=>{const b=document.createElement('button');b.title='Chapter '+(i+1);b.onclick=()=>s.scrollIntoView({behavior:'smooth'});nav.appendChild(b)});
 let scrollYNorm=0;function update(){const max=document.documentElement.scrollHeight-innerHeight;scrollYNorm=max>0?scrollY/max:0;const idx=Math.min(scrolls.length-1,Math.round(scrollYNorm*(scrolls.length-1)));scrolls.forEach((s,i)=>s.classList.toggle('active',i===idx));[...nav.children].forEach((b,i)=>b.classList.toggle('active',i===idx));document.querySelector('#progress').style.width=(scrollYNorm*100)+'%'}
 addEventListener('scroll',update);update();
