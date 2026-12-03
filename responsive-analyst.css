@@ -22,7 +22,7 @@ header a{font-size:11px;color:var(--da-teal)}
 .content:after{border-color:#55d3be12;border-radius:12px}
 .chapter:nth-child(even) .content,.chapter:nth-child(even) p,.chapter:nth-child(even) .buttons,.chapter:nth-child(even) .grid{text-align:left;margin-left:0;justify-content:flex-start}
 .eyebrow{color:var(--da-teal);font:700 10px/1.5 "DM Sans",sans-serif;letter-spacing:.16em}
-.eyebrow:after{background:linear-gradient(90deg,var(--da-teal)55,transparent)}
+.eyebrow:after{background:linear-gradient(90deg,rgba(85,211,190,.35),transparent)}
 h1,h2{font-family:"DM Sans",system-ui,sans-serif;letter-spacing:-.045em;color:#f1f7fb}
 h1{font-size:clamp(42px,7.3vw,96px);line-height:.98;text-shadow:0 0 40px #55d3be18}
 h2{font-size:clamp(34px,5vw,62px);line-height:1.03}
