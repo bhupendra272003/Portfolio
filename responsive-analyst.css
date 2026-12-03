@@ -20,6 +20,7 @@ header a{font-size:11px;color:var(--da-teal)}
 .content{width:min(880px,100%);padding:clamp(24px,4vw,56px);border:1px solid var(--da-line);border-radius:18px!important;background:linear-gradient(145deg,rgba(8,15,25,.94),rgba(10,21,30,.86));box-shadow:0 28px 90px #0009,inset 0 1px #ffffff08;backdrop-filter:blur(18px);overflow:visible}
 .content:before{color:var(--da-teal);opacity:.7}
 .content:after{border-color:#55d3be12;border-radius:12px}
+.chapter.in-view .content{opacity:1;transform:none}
 .chapter:nth-child(even) .content,.chapter:nth-child(even) p,.chapter:nth-child(even) .buttons,.chapter:nth-child(even) .grid{text-align:left;margin-left:0;justify-content:flex-start}
 .eyebrow{color:var(--da-teal);font:700 10px/1.5 "DM Sans",sans-serif;letter-spacing:.16em}
 .eyebrow:after{background:linear-gradient(90deg,rgba(85,211,190,.35),transparent)}
