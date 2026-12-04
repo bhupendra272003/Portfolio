@@ -83,7 +83,11 @@
       cursor.classList.add('is-visible');
     }, { passive: true });
     document.querySelectorAll('.project-row').forEach(row => {
+      const preview = row.querySelector('.row-preview');
       row.addEventListener('pointerenter', () => cursor.classList.add('is-view'));
+      row.addEventListener('pointermove', event => {
+        if (preview) { preview.style.left = event.clientX + 'px'; preview.style.top = event.clientY + 'px'; }
+      }, { passive: true });
       row.addEventListener('pointerleave', () => cursor.classList.remove('is-view'));
     });
   }
