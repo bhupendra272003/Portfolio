@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bhupendra272003.github.io/Portfolio/sitemap.xml
