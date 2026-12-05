@@ -36,3 +36,38 @@
 
 .scroll-progress{position:fixed;z-index:220;top:0;left:0;width:100%;height:2px;background:transparent;pointer-events:none}.scroll-progress span{display:block;width:0;height:100%;background:var(--accent);box-shadow:0 0 12px #d7ff6480;transform-origin:left}
 @media(prefers-reduced-motion:reduce){.scroll-progress span{box-shadow:none}}
+
+/* Editorial portfolio polish */
+:root{--page:min(1480px,calc(100% - 10vw))}
+body{background-image:radial-gradient(ellipse at 82% 9%,#d7ff6409,transparent 32%),linear-gradient(180deg,#ffffff03 0%,transparent 35%)}
+.hero{position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:-1;inset:0 -5vw;pointer-events:none;background:linear-gradient(90deg,transparent 49.9%,#ffffff08 50%,transparent 50.1%),linear-gradient(0deg,transparent 49.9%,#ffffff06 50%,transparent 50.1%);background-size:clamp(70px,9vw,130px) clamp(70px,9vw,130px);mask-image:linear-gradient(180deg,#000 0%,transparent 85%);opacity:.35}
+.hero-title{max-width:1100px}
+.hero-intro{max-width:520px}
+.portrait-frame{position:relative;border:1px solid #ffffff22}
+.portrait-frame:after{content:"BSD / 2026";position:absolute;right:0;bottom:0;background:var(--accent);color:#090909;padding:7px 9px;font:8px var(--mono);letter-spacing:.08em}
+.proof-strip{display:grid;grid-template-columns:repeat(3,1fr) 1.5fr;border-block:1px solid var(--line);padding:25px 0;gap:20px;align-items:center}
+.proof-strip>div{display:flex;align-items:baseline;gap:12px;border-right:1px solid var(--line)}
+.proof-strip strong{font-size:clamp(30px,4vw,48px);line-height:1;letter-spacing:-.07em;color:var(--accent)}
+.proof-strip span,.proof-strip>p{font:9px/1.5 var(--mono);letter-spacing:.07em;color:var(--muted)}
+.proof-strip>p{margin:0;max-width:240px;justify-self:end}
+.work-section .section-heading{margin-bottom:54px}
+.project-row{border-bottom-color:#303030}
+.project-row:after{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:var(--accent);transform:scaleY(0);transform-origin:bottom;transition:transform .35s var(--ease)}
+.project-row:hover:after{transform:scaleY(1)}
+.project-name{transition:color .25s}
+.project-row:hover .project-name{color:var(--accent)}
+.sql-feature{position:relative;overflow:hidden}
+.sql-feature:before{content:"SQL / QUERY LAB";position:absolute;right:25px;top:18px;font:8px var(--mono);letter-spacing:.12em;color:#777}
+.section-heading h2{max-width:900px}
+.about-photo{border:1px solid var(--line);padding:9px}
+.about-photo img{width:100%}
+.skill-row{transition:padding .25s var(--ease)}
+.skill-row:hover{padding-left:12px}
+.skill-row:hover .skill-index{color:var(--text)}
+.timeline-item{transition:padding .25s var(--ease)}
+.timeline-item:hover{padding-left:10px}
+.contact-section{position:relative;overflow:hidden}
+.contact-section:after{content:"";position:absolute;right:-10%;bottom:-35%;width:42vw;height:42vw;border:1px solid #d7ff6415;border-radius:50%;box-shadow:0 0 0 45px #d7ff6405,0 0 0 90px #d7ff6403;pointer-events:none}
+@media(max-width:900px){.proof-strip{grid-template-columns:repeat(3,1fr)}.proof-strip>p{grid-column:1/-1;justify-self:start;max-width:none;margin-top:8px}}
+@media(max-width:640px){:root{--page:calc(100% - 40px)}.proof-strip{gap:10px;padding:19px 0}.proof-strip>div{display:block;padding-right:8px}.proof-strip strong{display:block;font-size:31px;margin-bottom:6px}.proof-strip span{font-size:7px}.proof-strip>p{font-size:8px}.hero:before{background-size:70px 70px}.contact-section:after{width:85vw;height:85vw;right:-40%;bottom:-20%}.about-photo{max-width:280px}}
