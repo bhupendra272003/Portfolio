@@ -33,3 +33,6 @@
 @media(max-width:760px){.data-story{grid-template-columns:1fr;padding-top:85px;padding-bottom:90px;gap:35px}.data-story-copy h2{font-size:clamp(52px,14vw,78px)}.orbit-visual{height:310px}.orbit-node{min-width:112px;padding:8px 9px}.orbit-node small{font-size:8px}.node-one,.node-three{left:3%}.node-two,.node-four{right:3%}.orbit-core{width:105px;height:105px}.orbit-top,.orbit-bottom{padding:13px 12px;font-size:8px}.orbit-bottom{font-size:7px}}
 @media(max-width:390px){.orbit-node{min-width:96px;padding:7px}.orbit-node b{font-size:8px}.orbit-node small{font-size:7px}.orbit-visual{height:280px}}
 @media(prefers-reduced-motion:reduce){.orbit-node{animation:none}}
+
+.scroll-progress{position:fixed;z-index:220;top:0;left:0;width:100%;height:2px;background:transparent;pointer-events:none}.scroll-progress span{display:block;width:0;height:100%;background:var(--accent);box-shadow:0 0 12px #d7ff6480;transform-origin:left}
+@media(prefers-reduced-motion:reduce){.scroll-progress span{box-shadow:none}}
