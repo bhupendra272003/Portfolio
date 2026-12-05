@@ -34,6 +34,14 @@
   }));
 
   // Hide the sticky navigation while scrolling down; reveal it on the way up.
+  const progress = document.querySelector('.scroll-progress span');
+  const updateProgress = () => {
+    if (!progress) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    progress.style.width = (ratio * 100) + '%';
+  };
+  updateProgress();
   let lastY = window.scrollY;
   let ticking = false;
   window.addEventListener('scroll', () => {
@@ -41,6 +49,7 @@
     ticking = true;
     requestAnimationFrame(() => {
       const y = window.scrollY;
+      updateProgress();
       if (header && y > 180 && y > lastY + 5 && !nav?.classList.contains('is-open')) header.classList.add('is-hidden');
       if (header && (y < lastY - 5 || y < 80)) header.classList.remove('is-hidden');
       lastY = y;
