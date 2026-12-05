@@ -72,6 +72,8 @@
   // Project filters.
   const filters = document.querySelectorAll('.filter');
   const rows = document.querySelectorAll('.project-row[data-kind]');
+  const initialFilter = document.querySelector('.filter.is-active')?.dataset.filter || 'all';
+  rows.forEach(row => row.classList.toggle('is-hidden', initialFilter !== 'all' && row.dataset.kind !== initialFilter));
   filters.forEach(button => button.addEventListener('click', () => {
     const filter = button.dataset.filter;
     filters.forEach(item => {
